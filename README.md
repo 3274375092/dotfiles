@@ -2,36 +2,28 @@
 
 当前桌面环境：CachyOS + niri 26.04 + Noctalia 5.x + Feathers and Flame。
 
-## 快速恢复（推荐）
+## 一键安装（推荐）
 
-1. 用 CachyOS ISO 安装系统，桌面选择 **Niri**，启动后用 Feathers and Flame 安装器安装：
-   ```bash
-   curl -fsSL https://serpentdagger.com/feathers-and-flame/install | bash
-   ```
-   安装完成后重启。
-
-2. 获取本仓库（当前为私有仓库，需要先登录 GitHub）：
-   ```bash
-   sudo pacman -S --needed github-cli
-   gh auth login
-   gh repo clone 3274375092/dotfiles ~/dotfiles
-   ```
-
-3. 一键恢复软件包、配置和壁纸：
-   ```bash
-   cd ~/dotfiles
-   ./bootstrap.sh
-   ```
-   脚本会备份现有文件到 `~/.dotfiles-backup-时间戳`，然后复制配置，并安装 GIMP、FreeTube、nethogs、nvtop 等应用，最后把 Feathers 壁纸目录链接到 `~/图片/壁纸`。
-
-4. 重启或重新登录。
-
-如果仓库已改为公开，可以不用 gh 登录：
+前提：已用 CachyOS ISO 安装系统（桌面选择 **Niri**），并已安装 Feathers and Flame：
 
 ```bash
-git clone https://github.com/3274375092/dotfiles.git ~/dotfiles
-cd ~/dotfiles && ./bootstrap.sh
+curl -fsSL https://serpentdagger.com/feathers-and-flame/install | bash
 ```
+
+重启后，执行：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/3274375092/dotfiles/main/install.sh | bash
+```
+
+这个脚本会：
+
+- 把仓库克隆到 `~/dotfiles`（已存在则更新）
+- 安装 Alacritty、fish、btop、fcitx5、GIMP、FreeTube、nethogs、nvtop 等包
+- 备份现有文件到 `~/.dotfiles-backup-时间戳`，再恢复配置和壁纸
+- 把 Feathers 的壁纸目录合并到 `~/图片/壁纸` 并建立软链接
+
+执行完成后重启或重新登录。
 
 ## 包含内容
 
@@ -67,7 +59,8 @@ sudo pacman -S cachyos-niri-noctalia
 
 ```bash
 cd ~/dotfiles
-./install.sh
+./apply.sh          # 只恢复配置文件
+./bootstrap.sh      # 安装依赖、恢复配置和壁纸
 ```
 
 脚本会把现有文件备份到 `~/.dotfiles-backup-时间戳`，再复制仓库中的文件到 `$HOME`。

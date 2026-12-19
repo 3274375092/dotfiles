@@ -1,26 +1,25 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-SRC="$REPO_DIR/home"
-BACKUP="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
+REPO_SLUG="3274375092/dotfiles"
+REPO_URL="https://github.com/${REPO_SLUG}.git"
+DEST="${HOME}/dotfiles"
 
-echo "Installing dotfiles from $SRC"
-echo "Existing files will be backed up to $BACKUP"
-
-while IFS= read -r -d '' src; do
-  rel="${src#$SRC/}"
-  dst="$HOME/$rel"
-
-  if [ -e "$dst" ] || [ -L "$dst" ]; then
-    mkdir -p "$BACKUP/$(dirname "$rel")"
-    cp -a "$dst" "$BACKUP/$rel"
+if [ -f "$PWD/apply.sh" ] && [ -d "$PWD/home" ]; then
+  REPO_DIR="$PWD"
+else
+  if [ -d "$DEST/.git" ]; then
+    echo "==> 更新 $DEST"
+    git -C "$DEST" pull --ff-only || true
+  else
+    if ! command -v git >/dev/null 2>&1; then
+      sudo pacman -S --needed --noconfirm git
+    fi
+    echo "==> 克隆 dotfiles 到 $DEST"
+    git clone "$REPO_URL" "$DEST"
   fi
+  REPO_DIR="$DEST"
+fi
 
-  mkdir -p "$(dirname "$dst")"
-  rm -f "$dst"
-  cp -a "$src" "$dst"
-done < <(find "$SRC" -type f -print0)
-
-echo "Done. Backups: $BACKUP"
-echo "Note: this repo only includes config files, not wallpapers or secrets."
+cd "$REPO_DIR"
+bash "$REPO_DIR/bootstrap.sh" "$@"

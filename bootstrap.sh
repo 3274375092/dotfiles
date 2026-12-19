@@ -21,7 +21,7 @@ if command -v pacman >/dev/null 2>&1; then
     fish-autopair fish-pure-prompt fisher gimp freetube nethogs nvtop github-cli
 fi
 
-"$REPO_DIR/install.sh"
+"$REPO_DIR/apply.sh"
 
 # 把 Feathers 的壁纸目录合并到统一目录，并改成软链接。
 FAF_WP="$HOME/.local/share/feathers-and-flame/wallpaper"
