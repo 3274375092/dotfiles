@@ -2,6 +2,37 @@
 
 当前桌面环境：CachyOS + niri 26.04 + Noctalia 5.x + Feathers and Flame。
 
+## 快速恢复（推荐）
+
+1. 用 CachyOS ISO 安装系统，桌面选择 **Niri**，启动后用 Feathers and Flame 安装器安装：
+   ```bash
+   curl -fsSL https://serpentdagger.com/feathers-and-flame/install | bash
+   ```
+   安装完成后重启。
+
+2. 获取本仓库（当前为私有仓库，需要先登录 GitHub）：
+   ```bash
+   sudo pacman -S --needed github-cli
+   gh auth login
+   gh repo clone 3274375092/dotfiles ~/dotfiles
+   ```
+
+3. 一键恢复软件包、配置和壁纸：
+   ```bash
+   cd ~/dotfiles
+   ./bootstrap.sh
+   ```
+   脚本会备份现有文件到 `~/.dotfiles-backup-时间戳`，然后复制配置，并安装 GIMP、FreeTube、nethogs、nvtop 等应用，最后把 Feathers 壁纸目录链接到 `~/图片/壁纸`。
+
+4. 重启或重新登录。
+
+如果仓库已改为公开，可以不用 gh 登录：
+
+```bash
+git clone https://github.com/3274375092/dotfiles.git ~/dotfiles
+cd ~/dotfiles && ./bootstrap.sh
+```
+
 ## 包含内容
 
 - `home/.config/niri/` — niri 配置（含自定义键位、规则、热规则）
@@ -32,10 +63,9 @@ sudo pacman -S cachyos-niri-noctalia
 并安装 Feathers and Flame（https://github.com/SerrpentDagger/feathers-and-flame）。
 本仓库中的 `keybinds.kdl` / `rules.kdl` 会覆盖 Feathers and Flame 的 deployed 配置。
 
-## 恢复
+## 手动恢复
 
 ```bash
-git clone <本仓库地址> ~/dotfiles
 cd ~/dotfiles
 ./install.sh
 ```
