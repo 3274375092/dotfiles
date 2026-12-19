@@ -18,10 +18,15 @@ fi
 if command -v pacman >/dev/null 2>&1; then
   sudo pacman -S --needed --noconfirm \
     alacritty fish btop fcitx5 fcitx5-configtool fcitx5-gtk fcitx5-qt fcitx5-rime \
-    fish-autopair fish-pure-prompt fisher gimp freetube nethogs nvtop github-cli
+    fish-autopair fish-pure-prompt fisher gimp freetube nethogs nvtop github-cli \
+    nautilus-open-any-terminal
 fi
 
 "$REPO_DIR/apply.sh"
+
+if command -v gsettings >/dev/null 2>&1; then
+  gsettings set com.github.stunkymonkey.nautilus-open-any-terminal terminal alacritty || true
+fi
 
 # 把 Feathers 的壁纸目录合并到统一目录，并改成软链接。
 FAF_WP="$HOME/.local/share/feathers-and-flame/wallpaper"
