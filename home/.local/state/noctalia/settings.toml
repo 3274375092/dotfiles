@@ -1,0 +1,132 @@
+config_version = 20
+
+[bar.default]
+background_opacity = 0.75
+start = [ "launcher", "wallpaper", "wallhaven", "cat", "workspaces" ]
+
+[dock]
+background_opacity = 0.8
+
+[location]
+address = "中国,上海"
+
+[lockscreen]
+blur_intensity = 0.6
+blurred_desktop = true
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [ "ff-lockscreen-clock@eDP-1", "ff-lockscreen-label@eDP-1", "ff-lockscreen-login-box@eDP-1" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."ff-lockscreen-clock@eDP-1"]
+    box_height = 135.1999969482422
+    box_width = 202.8000030517578
+    cx = 780.0
+    cy = 124.80000305175781
+    output = "eDP-1"
+    placement_height = 1040.0
+    placement_width = 1560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget."ff-lockscreen-clock@eDP-1".settings]
+        background = false
+        background_color = "surface"
+        background_opacity = 0.8
+        background_padding = 10
+        background_radius = 12
+        center_text = false
+        circle = true
+        clock_style = "digital"
+        color = "on_surface"
+        font_family = ""
+        format = "{:%H:%M}"
+        shadow = true
+        timezone = ""
+
+    [lockscreen_widgets.widget."ff-lockscreen-label@eDP-1"]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 780.0
+    cy = 197.60000610351562
+    output = "eDP-1"
+    placement_height = 1040.0
+    placement_width = 1560.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget."ff-lockscreen-label@eDP-1".settings]
+        background = false
+        title = "nn"
+
+    [lockscreen_widgets.widget."ff-lockscreen-login-box@eDP-1"]
+    box_height = 128.0
+    box_width = 720.0
+    cx = 780.0
+    cy = 904.7999877929688
+    output = "eDP-1"
+    placement_height = 1040.0
+    placement_width = 1560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."ff-lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 10.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = false
+
+[nightlight]
+enabled = false
+
+[notification]
+background_opacity = 0.8
+
+[plugin_settings."noctalia/wallhaven"]
+download_dir = "/home/nn/图片/壁纸"
+
+[plugins]
+enabled = [ "noctalia/wallhaven", "dotnetrob/cat" ]
+
+[shell.panel]
+transparency_mode = "glass"
+
+[theme]
+builtin = "Noctalia"
+custom_palette = "Ayu"
+
+[wallpaper]
+directory = "/home/nn/图片/壁纸"
+
+    [wallpaper.default]
+    path = "/home/nn/.local/share/feathers-and-flame/wallpaper/wallhaven-jerzxp.jpg"
+
+    [wallpaper.last]
+    path = "/home/nn/.local/share/feathers-and-flame/wallpaper/wallhaven-jerzxp.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/nn/.local/share/feathers-and-flame/wallpaper/wallhaven-jerzxp.jpg"
+
+[widget.cat]
+type = "dotnetrob/cat:cat"
+
+[widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"
