@@ -7,7 +7,7 @@
 前提：已用 CachyOS ISO 安装系统（桌面选择 **Niri**），并已安装 Feathers and Flame：
 
 ```bash
-curl -fsSL https://serpentdagger.com/feathers-and-flame/install | bash
+curl -fsSL https://raw.githubusercontent.com/3274375092/feathers-and-flame/master-v2/clone.sh | bash
 ```
 
 重启后，执行：

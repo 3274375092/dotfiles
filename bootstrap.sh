@@ -8,7 +8,7 @@ if [ ! -d "$HOME/.local/share/feathers-and-flame" ]; then
 还没有发现 Feathers and Flame。
 
 请先在 CachyOS（桌面选择 Niri）上运行：
-  curl -fsSL https://serpentdagger.com/feathers-and-flame/install | bash
+  curl -fsSL https://raw.githubusercontent.com/3274375092/feathers-and-flame/master-v2/clone.sh | bash
 
 安装并重启后，再重新运行本脚本。
 EOF
